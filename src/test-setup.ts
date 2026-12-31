@@ -26,7 +26,6 @@ class MemoryStorage implements Storage {
     this.store.delete(key);
   }
 
-  // eslint-disable-next-line coding-guide/max-params-project
   setItem(key: string, value: string): void {
     this.store.set(key, value);
   }

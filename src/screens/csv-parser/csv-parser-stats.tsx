@@ -6,12 +6,7 @@ import { useResponsive } from "~/hooks/use-responsive";
 
 import type { CsvParseResult } from "./csv-parser.types";
 import { formatLineBreak, getCsvStats } from "./csv-parser.utils";
-
-const getDelimiterDisplay = (delimiter: string): string => {
-  if (delimiter === "\t") return "Tab";
-  if (delimiter === " ") return "Space";
-  return delimiter;
-};
+import { getDelimiterDisplay } from "./csv-parser-stats.utils";
 
 interface CsvParserStatsProps {
   result: CsvParseResult | null;

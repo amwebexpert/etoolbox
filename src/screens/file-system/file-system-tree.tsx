@@ -29,7 +29,7 @@ export const FileSystemTree = () => {
   };
 
   // antd's Tree onSelect callback signature requires these two positional arguments. habit-hooks-disable non-essential-comment
-  // eslint-disable-next-line coding-guide/max-params-project
+
   const handleSelect = (_selectedKeys: unknown, info: TreeSelectInfo): void => {
     navigateTo(info.node.path).catch((error: unknown) => {
       messageApi.error(getErrorMessage(error));

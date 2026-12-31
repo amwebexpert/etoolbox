@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { DataUriToolbar } from "./data-uri-toolbar";
 
-describe("DataUriToolbar", () => {
+describe("data-uri-toolbar", () => {
   it("is an exported React component", () => {
     // act
     const componentType = typeof DataUriToolbar;

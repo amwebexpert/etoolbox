@@ -1,5 +1,5 @@
 import { FilePdfOutlined, SyncOutlined } from "@ant-design/icons";
-import { getErrorMessage } from "@lichens-innovation/ts-common";
+import { getErrorMessage, isNullish } from "@lichens-innovation/ts-common";
 import { Button, Input, Space, type UploadFile } from "antd";
 import { createStyles } from "antd-style";
 import { useState } from "react";
@@ -92,7 +92,7 @@ export const PdfToMarkdown = () => {
           }
         />
 
-        {result !== null && <PdfToMarkdownResultSummary result={result} />}
+        {!isNullish(result) && <PdfToMarkdownResultSummary result={result} />}
 
         <TextArea
           aria-label="Converted markdown"

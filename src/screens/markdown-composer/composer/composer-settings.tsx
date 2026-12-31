@@ -1,4 +1,5 @@
 import { FileTextOutlined, SettingOutlined } from "@ant-design/icons";
+import { isNullish } from "@lichens-innovation/ts-common";
 import { Alert, Button, Col, Collapse, Input, Row, Select, Space, Typography } from "antd";
 import { createStyles } from "antd-style";
 
@@ -57,7 +58,7 @@ export const MarkdownComposerSettings = ({ jsonErrorMessage }: MarkdownComposerS
                     className={styles.textArea}
                     spellCheck={false}
                   />
-                  {jsonErrorMessage === undefined ? null : (
+                  {isNullish(jsonErrorMessage) ? null : (
                     <Alert
                       type="error"
                       showIcon

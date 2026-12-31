@@ -23,7 +23,7 @@ const pinnedGroupChildKeys = (nodes: MenuNode[]): (string | undefined)[] => {
   return (pinnedGroup?.children ?? []).map((child) => child.key);
 };
 
-describe("buildMenuItems", () => {
+describe("app-side-menu.utils", () => {
   it("starts with the Home entry keyed to /", () => {
     // act
     const nodes = buildNodes([]);

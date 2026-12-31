@@ -1,5 +1,6 @@
 import { FileMarkdownOutlined } from "@ant-design/icons";
 import { MarkdownComposer } from "@lichens-innovation/react-markdown-composer";
+import { isNullish } from "@lichens-innovation/ts-common";
 import { Space } from "antd";
 import { createStyles } from "antd-style";
 import { useState } from "react";
@@ -24,17 +25,17 @@ export const MarkdownComposerScreen = () => {
 
   const [trackedJsonDataText, setTrackedJsonDataText] = useState(jsonDataText);
   const [lastValidData, setLastValidData] = useState<unknown>(() =>
-    parseResult.errorMessage === undefined ? parseResult.data : undefined
+    isNullish(parseResult.errorMessage) ? parseResult.data : undefined
   );
 
   if (trackedJsonDataText !== jsonDataText) {
     setTrackedJsonDataText(jsonDataText);
-    if (parseResult.errorMessage === undefined) {
+    if (isNullish(parseResult.errorMessage)) {
       setLastValidData(parseResult.data);
     }
   }
 
-  const inputData = jsonErrorMessage === undefined ? parseResult.data : lastValidData;
+  const inputData = isNullish(jsonErrorMessage) ? parseResult.data : lastValidData;
 
   return (
     <ScreenContainer className={styles.screen}>

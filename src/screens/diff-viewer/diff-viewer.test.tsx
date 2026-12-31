@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { DiffViewer } from "./diff-viewer";
 
-describe("DiffViewer", () => {
+describe("diff-viewer", () => {
   it("is an exported React component", () => {
     // act
     const componentType = typeof DiffViewer;

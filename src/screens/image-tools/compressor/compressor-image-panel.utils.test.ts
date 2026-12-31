@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildPanelStats } from "./compressor-image-panel.utils";
 
-describe("buildPanelStats", () => {
+describe("compressor-image-panel.utils", () => {
   it("returns size, dimensions, and type for an original panel (no compressionRatio)", () => {
     // arrange
     const args = {

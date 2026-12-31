@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { ImageOcrCompressor } from "./image-compressor";
 
-describe("ImageOcrCompressor", () => {
+describe("image-compressor", () => {
   it("is an exported React component", () => {
     // act
     const componentType = typeof ImageOcrCompressor;

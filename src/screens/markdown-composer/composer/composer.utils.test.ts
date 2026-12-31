@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { parseJsonDataText } from "./composer.utils";
 
-describe("parseJsonDataText", () => {
+describe("composer.utils", () => {
   it("returns undefined data with no error for empty input", () => {
     // arrange
     const input = "";

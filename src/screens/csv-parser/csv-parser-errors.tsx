@@ -1,4 +1,5 @@
 import { WarningOutlined } from "@ant-design/icons";
+import { isNullish } from "@lichens-innovation/ts-common";
 import { Alert, Collapse, Typography } from "antd";
 import { createStyles } from "antd-style";
 
@@ -30,7 +31,7 @@ export const CsvParserErrors = ({ errors }: CsvParserErrorsProps) => {
             // No stable id on a parse error entry; the list is fully rebuilt on every parse and never reordered/filtered in place. habit-hooks-disable non-essential-comment
             // eslint-disable-next-line react/no-array-index-key
             <div key={index} className={styles.errorItem}>
-              <Typography.Text strong>Row {error.row !== undefined ? error.row + 1 : "Unknown"}:</Typography.Text>{" "}
+              <Typography.Text strong>Row {isNullish(error.row) ? "Unknown" : error.row + 1}:</Typography.Text>{" "}
               <Typography.Text>{error.message}</Typography.Text>
               <Typography.Text type="secondary" className={styles.errorCode}>
                 ({error.type} - {error.code})

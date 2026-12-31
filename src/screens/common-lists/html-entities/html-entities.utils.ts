@@ -1,4 +1,4 @@
-import { isNotBlank } from "@lichens-innovation/ts-common";
+import { isNotBlank, isNullish } from "@lichens-innovation/ts-common";
 
 import { HTML_ENTITIES } from "./html-entities.constants";
 import type { HtmlEntity, HtmlEntityCategory, HtmlEntityFilterField } from "./html-entities.types";
@@ -56,7 +56,7 @@ const extractCodePointFromEntityNumber = (entityNumber: string): number | null =
 
 export const formatCodePoint = (entityNumber: string): string => {
   const codePoint = extractCodePointFromEntityNumber(entityNumber);
-  if (codePoint !== null) {
+  if (!isNullish(codePoint)) {
     return `U+${codePoint.toString(16).toUpperCase().padStart(4, "0")}`;
   }
   return "—";

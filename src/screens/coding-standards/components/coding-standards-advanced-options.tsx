@@ -30,7 +30,7 @@ export const CodingStandardsAdvancedOptions: FunctionComponent<CodingStandardsAd
   const embeddingsEngine = useGetEmbeddingsEngine();
 
   const hasGuidelineTree = Boolean(rootNode?.children?.length);
-  const isComputingEmbeddings = !isNullish(embeddingsEngine) && embeddingsEngine.isReadyForSemanticSearch !== true;
+  const isComputingEmbeddings = !isNullish(embeddingsEngine) && !embeddingsEngine.isReadyForSemanticSearch;
   const isMaintenanceDisabled = !hasGuidelineTree || isLoadingModel || isClearingModelCache || isComputingEmbeddings;
 
   const handleRedownloadModel = () => {

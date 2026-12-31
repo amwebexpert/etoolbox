@@ -26,7 +26,6 @@ type PaginatedFilterSet<TCategory> = (partial: Partial<PaginatedFilterState<TCat
 type PaginatedFilterGet<TCategory> = () => PaginatedFilterState<TCategory>;
 
 export const createPaginatedFilterState = <TCategory>(defaults: PaginatedFilterDefaults<TCategory>) => {
-  // eslint-disable-next-line coding-guide/max-params-project -- zustand StateCreator signature (set, get) is imposed by the middleware API
   return (set: PaginatedFilterSet<TCategory>, get: PaginatedFilterGet<TCategory>): PaginatedFilterState<TCategory> => ({
     category: defaults.category,
     filter: defaults.filter,

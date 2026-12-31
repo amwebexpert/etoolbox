@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createEtaRenderer } from "./composer.eta-renderer";
 
-describe("createEtaRenderer", () => {
+describe("composer.renderers", () => {
   it("renders Eta interpolation syntax", () => {
     // arrange
     const renderer = createEtaRenderer();

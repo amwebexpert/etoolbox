@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { createLiquidjsRenderer } from "./composer.liquidjs-renderer";
 
-describe("createLiquidjsRenderer", () => {
+describe("composer.liquidjs-renderer", () => {
   it("renders LiquidJS output syntax with filters", async () => {
     // arrange
     const renderer = createLiquidjsRenderer();

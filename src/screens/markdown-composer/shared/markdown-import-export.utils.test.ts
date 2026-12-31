@@ -7,7 +7,7 @@ interface ShouldConfirmBeforeImportCase {
   expected: boolean;
 }
 
-describe("shouldConfirmBeforeImport", () => {
+describe("markdown-import-export.utils", () => {
   it.each`
     currentMarkdown         | expected
     ${""}                   | ${false}

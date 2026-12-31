@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { TOOLS } from "./tools-registry";
 
-describe("TOOLS registry", () => {
+describe("tools-registry", () => {
   it("exposes unique paths for stable keys", () => {
     // act
     const paths = TOOLS.map((tool) => tool.path);

@@ -82,7 +82,8 @@ export const GithubUserProjects = () => {
 
   const hasSearched = isNotBlank(lastSearchedUsername);
   const showTable = hasProjects && processedProjects.length > 0;
-  const showEmpty = !isLoadingProjects && (!hasProjects || processedProjects.length === 0);
+  const hasNoProjectsToShow = !hasProjects || processedProjects.length === 0;
+  const showEmpty = !isLoadingProjects && hasNoProjectsToShow;
 
   return (
     <ScreenContainer>

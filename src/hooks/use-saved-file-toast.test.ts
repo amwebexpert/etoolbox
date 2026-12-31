@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { getSavedFileMessage } from "./use-saved-file-toast";
 
-describe("getSavedFileMessage", () => {
+describe("use-saved-file-toast", () => {
   it("reports a saved file when written through the save file picker", () => {
     // act
     const result = getSavedFileMessage({ method: "picker", fileName: "notes.pdf" });

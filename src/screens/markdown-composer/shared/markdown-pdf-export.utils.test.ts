@@ -61,7 +61,7 @@ const stubWorkerRespondingWith = (data: ConvertWorkerResponse) => {
   );
 };
 
-describe("exportMarkdownAsPdf", () => {
+describe("markdown-pdf-export.utils", () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();

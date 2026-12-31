@@ -46,7 +46,7 @@ interface CoerceNullToZeroCase {
   stateKey: DimensionStateKey;
 }
 
-describe("useCompressorStore", () => {
+describe("compressor.store", () => {
   beforeEach(() => {
     useCompressorStore.setState({ ...COMPRESSOR_DEFAULTS, selectedFile: null, showCompressionSettings: false });
     localStorage.clear();

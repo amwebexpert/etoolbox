@@ -1,3 +1,4 @@
+import { isNullish } from "@lichens-innovation/ts-common";
 import { Crepe } from "@milkdown/crepe";
 import { Milkdown, useEditor } from "@milkdown/react";
 import { type RefObject, useEffect, useState } from "react";
@@ -26,7 +27,7 @@ export const CrepeEditor = ({ crepeRef }: CrepeEditorProps) => {
 
     const handleContentChange = () => {
       const updatedMarkdown = crepeRef.current?.getMarkdown();
-      if (updatedMarkdown !== undefined) {
+      if (!isNullish(updatedMarkdown)) {
         setMarkdown(updatedMarkdown);
       }
     };

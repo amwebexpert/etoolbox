@@ -18,7 +18,7 @@ export const joinOpfsPath = ({ parentPath, name }: JoinOpfsPathArgs): string =>
   parentPath ? `${parentPath}/${name}` : name;
 
 // Used directly as an Array.prototype.sort / antd Table sorter callback, which mandates this exact (a, b) signature. habit-hooks-disable non-essential-comment
-// eslint-disable-next-line coding-guide/max-params-project
+
 export const compareEntriesFoldersFirst = (a: OpfsEntryMeta, b: OpfsEntryMeta): number => {
   if (a.kind !== b.kind) return a.kind === "directory" ? -1 : 1;
   return a.name.localeCompare(b.name);

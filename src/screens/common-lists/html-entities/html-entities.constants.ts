@@ -178,18 +178,25 @@ const SYMBOL_KEYWORDS = [
   "grave",
 ];
 
+const BASIC_ACCENT_TERMS = ["with", "ae", "hook", "caron", "diaer"];
+const EXTENDED_ACCENT_TERMS = ["with", "accent", "umlaut", "tilde", "ring", "cedilla", "slash", "caron", "diaer"];
+
+interface IncludesAnyTermArgs {
+  desc: string;
+  terms: string[];
+}
+
+const includesAnyTerm = ({ desc, terms }: IncludesAnyTermArgs): boolean => terms.some((term) => desc.includes(term));
+const isUpperOrLowercaseLetter = (desc: string): boolean =>
+  desc.startsWith("uppercase") || desc.startsWith("lowercase");
+const isCapitalOrLowercaseLetter = (desc: string): boolean => desc.startsWith("capital") || desc.includes("lowercase");
+
 // Ordered rules: first match wins (mirrors the priority of the original if/else chain) habit-hooks-disable non-essential-comment
 const CATEGORY_RULES: CategoryRule[] = [
   { category: "numbers", matches: ({ desc }) => desc.includes("digit") },
   {
     category: "letters-accented",
-    matches: ({ desc }) =>
-      (desc.startsWith("uppercase") || desc.startsWith("lowercase")) &&
-      (desc.includes("with") ||
-        desc.includes("ae") ||
-        desc.includes("hook") ||
-        desc.includes("caron") ||
-        desc.includes("diaer")),
+    matches: ({ desc }) => isUpperOrLowercaseLetter(desc) && includesAnyTerm({ desc, terms: BASIC_ACCENT_TERMS }),
   },
   {
     category: "letters",
@@ -198,17 +205,7 @@ const CATEGORY_RULES: CategoryRule[] = [
   // Capital/Lowercase with accents (before Greek detection) habit-hooks-disable non-essential-comment
   {
     category: "letters-accented",
-    matches: ({ desc }) =>
-      (desc.startsWith("capital") || desc.includes("lowercase")) &&
-      (desc.includes("with") ||
-        desc.includes("accent") ||
-        desc.includes("umlaut") ||
-        desc.includes("tilde") ||
-        desc.includes("ring") ||
-        desc.includes("cedilla") ||
-        desc.includes("slash") ||
-        desc.includes("caron") ||
-        desc.includes("diaer")),
+    matches: ({ desc }) => isCapitalOrLowercaseLetter(desc) && includesAnyTerm({ desc, terms: EXTENDED_ACCENT_TERMS }),
   },
   {
     category: "letters-accented",

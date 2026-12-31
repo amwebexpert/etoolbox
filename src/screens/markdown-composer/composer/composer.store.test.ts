@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { DEFAULT_JSON_DATA_TEXT, DEFAULT_MARKDOWN, useMarkdownComposerStore } from "./composer.store";
 
-describe("useMarkdownComposerStore", () => {
+describe("composer.store", () => {
   beforeEach(() => {
     useMarkdownComposerStore.setState({
       markdown: DEFAULT_MARKDOWN,

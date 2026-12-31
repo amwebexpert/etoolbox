@@ -1,4 +1,5 @@
 import { CalendarOutlined, CodeOutlined } from "@ant-design/icons";
+import { isNullish } from "@lichens-innovation/ts-common";
 import { Col, DatePicker, Flex, Form, Input, Row, Select, Switch } from "antd";
 import dayjs from "dayjs";
 
@@ -42,7 +43,7 @@ export const DateConverter = () => {
   const epochNumber = getEpochNumber();
 
   const isValidInput = isValidEpochInput(epochValue);
-  const hasDate = parsedDate !== null;
+  const hasDate = !isNullish(parsedDate);
 
   const handleEpochChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setEpochValue(e.target.value);
