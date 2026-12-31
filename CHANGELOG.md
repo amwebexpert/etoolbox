@@ -1,3 +1,9 @@
+# [4.15.0](https://github.com/amwebexpert/etoolbox/compare/v4.14.0...v4.15.0) (2026-12-31)
+
+
+### Features
+
+* **markdown:** add PDF to Markdown tab ([#184](https://github.com/amwebexpert/etoolbox/issues/184)) ([ceb4253](https://github.com/amwebexpert/etoolbox/commit/ceb4253050d4a3a8388c834cd14160bfc7855837))
 # [4.14.0](https://github.com/amwebexpert/etoolbox/compare/v4.13.1...v4.14.0) (2026-11-08)
 
 

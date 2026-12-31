@@ -1,0 +1,1 @@
+const e=`SANKEY_CYCLE`,t=`SANKEY_INVALID_VALUE`,n=`SANKEY_VALUE_TRAILING_TEXT`,r=`SANKEY_CONFIG_INVALID`,i=`SANKEY_COLOR_INVALID`;export{n as a,t as i,r as n,e as r,i as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./index-7areVY0l.js";export default e();

@@ -1,0 +1,1 @@
+import{n as e}from"./flow-shapes-C4OZmW3l.js";function t(t){return e(t)&&t===t.toLowerCase()&&!t.includes(`_`)}export{t};

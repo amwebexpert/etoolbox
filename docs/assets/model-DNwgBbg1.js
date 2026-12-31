@@ -1,0 +1,1 @@
+const e=e=>e.type===`composite`;export{e as t};

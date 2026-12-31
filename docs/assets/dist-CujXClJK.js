@@ -1,0 +1,1 @@
+import{a as e,i as t,n,o as r,r as i}from"./index-7areVY0l.js";export{n as autoCloseTags,i as html,t as htmlCompletionSource,e as htmlCompletionSourceWith,r as htmlLanguage};

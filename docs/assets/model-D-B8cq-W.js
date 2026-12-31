@@ -1,0 +1,1 @@
+function e(e){return e?.cssClass===`highlight`}export{e as t};

@@ -1,0 +1,1 @@
+import{a as e,i as t}from"./sizes-BtYO8DIO.js";function n(n){let r=new Map;for(let{targets:i,properties:a}of n.styles){let n=t(i),o=r.get(n);o?Object.assign(o,a):r.set(n,Object.assign(e(),a))}return r}export{n as t};

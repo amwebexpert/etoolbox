@@ -1,0 +1,1 @@
+const e=e=>e&&{...e,extract:()=>void 0,image:void 0,link:void 0};export{e as t};

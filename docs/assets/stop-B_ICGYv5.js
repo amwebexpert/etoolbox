@@ -1,0 +1,1 @@
+const e=new class extends Error{};export{e as t};

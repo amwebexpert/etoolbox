@@ -1,0 +1,1 @@
+function e(e){return`kind`in e}export{e as t};

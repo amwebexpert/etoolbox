@@ -1,0 +1,1 @@
+const e=e=>e%2==0?`upper`:`lower`;function t(e,t){let n=[],r=(e,t)=>{for(let r=e.length-1;r>=0;r--)n.push([e[r],t,r===e.length-1])};r(e,1);for(let e=n.pop();e!==void 0;e=n.pop()){let[n,i,a]=e;t(n,i,a),r(n.causes,i+1)}}function n(e){let n=0;return t(e,()=>n++),n}export{t as n,e as r,n as t};

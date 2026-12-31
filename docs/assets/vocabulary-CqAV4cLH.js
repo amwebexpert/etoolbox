@@ -1,0 +1,1 @@
+const e=[`borderColorArray`,`bkgColorArray`,`cScale`,`cScaleInv`,`cScaleLabel`,`seriesColorArray`,`plotColorArray`,`git`,`gitInv`,`gitBranchLabel`],t=RegExp(`^(${e.join(`|`)})(0|[1-9]\\d?)$`),n=12,r=8;export{e as i,n,t as r,r as t};

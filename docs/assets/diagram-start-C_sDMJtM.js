@@ -1,0 +1,2 @@
+import{i as e}from"./word-space-B9QsyxKf.js";import{t}from"./frontmatter-BDRSD2MG.js";function n(t,n,r){let i=n;for(;;){for(;e(t.charCodeAt(i));)i++;if(!t.startsWith(`%%`,i)||t[i+2]===`{`&&r.has(i))return i;let n=t.indexOf(`
+`,i);if(n===-1)return t.length;i=n}}function r(e,t,r){let i=new Set(r.directives.map(e=>e.range.start)),a=n(e,t,i);for(let{range:t}of r.directives)if(!(t.end<=a)){if(t.start>a)break;a=n(e,t.end,i)}return a}function i(e,n){let i=r(e,n.bodyStart,n),a=t(e,i);return a!==-1&&(i=r(e,a,n)),i}export{i as t};

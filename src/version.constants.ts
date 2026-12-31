@@ -8,7 +8,7 @@ export const APP_VERSION_INFO = Object.freeze({
   DESCRIPTION: "Collection of web development utilities. Like a Swiss knife for web developers.",
   REPOSITORY: "https://github.com/amwebexpert/etoolbox",
   AUTHOR: "amwebexpert@gmail.com",
-  VERSION: "4.14.0",
-  VERSION_DATE: "2026-11-08",
-  VERSION_DATE_ISO: "2026-11-08T18:47:26.947Z",
+  VERSION: "4.15.0",
+  VERSION_DATE: "2026-12-31",
+  VERSION_DATE_ISO: "2026-12-31T23:36:23.985Z",
 });
