@@ -86,6 +86,7 @@
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "@types/react-syntax-highlighter": "15.5.13",
+        "@types/web-bluetooth": "0.0.22",
         "@vitejs/plugin-react": "6.4.0",
         "commitlint": "21.3.0",
         "conventional-changelog-cli": "5.0.0",
@@ -1044,6 +1045,8 @@
     "@types/unist": ["@types/unist@3.0.3", "", {}, ""],
 
     "@types/urijs": ["@types/urijs@1.19.26", "", {}, "sha512-wkXrVzX5yoqLnndOwFsieJA7oKM8cNkOKJtf/3vVGSUFkWDKZvFHpIl9Pvqb/T9UsawBBFMTTD8xu7sK5MWuvg=="],
+
+    "@types/web-bluetooth": ["@types/web-bluetooth@0.0.22", "", {}, "sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw=="],
 
     "@types/webxr": ["@types/webxr@0.5.24", "", {}, ""],
 

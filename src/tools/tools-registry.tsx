@@ -1,4 +1,5 @@
 import {
+  AudioOutlined,
   BgColorsOutlined,
   CalendarOutlined,
   CodeOutlined,
@@ -99,6 +100,12 @@ export const TOOLS: Tool[] = [
     name: "Poker Planning",
     description: "Agile estimation tool",
     path: "/poker-planning",
+  },
+  {
+    icon: <AudioOutlined />,
+    name: "Dictaphone",
+    description: "Live phone dictation via Bluetooth",
+    path: "/dictaphone",
   },
   {
     icon: <UnorderedListOutlined />,
