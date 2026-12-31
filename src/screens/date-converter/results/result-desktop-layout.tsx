@@ -35,7 +35,7 @@ export const ResultDesktopLayout = ({ date, epochValue, showCodeExamples, onCopy
       dataIndex: "label",
       key: "label",
       width: isDesktop ? 200 : 150,
-      // eslint-disable-next-line coding-guide/max-params-project -- antd ColumnType.render(value, record, index) signature
+
       render: (label: string, record: (typeof tableData)[0]) => (
         <Tooltip title={record.description}>
           <span className={styles.formatLabel}>{label}</span>
@@ -46,7 +46,7 @@ export const ResultDesktopLayout = ({ date, epochValue, showCodeExamples, onCopy
       title: "Value",
       dataIndex: "value",
       key: "value",
-      // eslint-disable-next-line coding-guide/max-params-project -- antd ColumnType.render(value, record, index) signature
+
       render: (value: string, record: (typeof tableData)[0]) => {
         if (record.format.showCode && record.format.getCode) {
           return <code className={styles.codeValue}>{record.format.getCode(date, epochValue)}</code>;
@@ -58,7 +58,7 @@ export const ResultDesktopLayout = ({ date, epochValue, showCodeExamples, onCopy
       title: "",
       key: "action",
       width: 60,
-      // eslint-disable-next-line coding-guide/max-params-project -- antd ColumnType.render(value, record, index) signature
+
       render: (_: unknown, record: (typeof tableData)[0]) => (
         <Tooltip title="Copy to clipboard">
           <Button

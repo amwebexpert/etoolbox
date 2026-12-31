@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { usePinnedToolsStore } from "./pinned-tools.store";
 
-describe("usePinnedToolsStore", () => {
+describe("pinned-tools.store", () => {
   beforeEach(() => {
     usePinnedToolsStore.setState({ pinnedPaths: [] });
   });

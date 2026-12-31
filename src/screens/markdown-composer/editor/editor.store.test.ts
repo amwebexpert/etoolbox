@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { DEFAULT_MARKDOWN, useMarkdownEditorStore } from "./editor.store";
 
-describe("useMarkdownEditorStore", () => {
+describe("editor.store", () => {
   beforeEach(() => {
     useMarkdownEditorStore.setState({ markdown: DEFAULT_MARKDOWN });
   });

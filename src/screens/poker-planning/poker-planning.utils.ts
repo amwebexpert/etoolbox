@@ -1,4 +1,4 @@
-import { isNotBlank, isNumber } from "@lichens-innovation/ts-common";
+import { isNotBlank, isNullish, isNumber } from "@lichens-innovation/ts-common";
 import ReconnectingWebSocket from "reconnecting-websocket";
 import { v4 as uuidv4 } from "uuid";
 
@@ -84,7 +84,7 @@ export const parseEstimates = ({ estimates, username }: ParseEstimatesParams): E
   const estimatesSum = values.reduce((acc, val) => acc + val, 0);
   const average = values.length > 0 ? estimatesSum / values.length : 0;
   const estimatesAverage = Math.round(average * 10 + Number.EPSILON) / 10;
-  const isEstimatesCleared = estimates.length > 0 && estimates.every((e) => e.estimate === undefined);
+  const isEstimatesCleared = estimates.length > 0 && estimates.every((e) => isNullish(e.estimate));
   const isUsernameProvided = isNotBlank(username);
   const isUserMemberOfRoom = isUsernameProvided && estimates.some((e) => e.username === username);
 

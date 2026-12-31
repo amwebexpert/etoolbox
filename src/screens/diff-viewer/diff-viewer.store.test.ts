@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { useDiffViewerStore } from "./diff-viewer.store";
 
-describe("useDiffViewerStore", () => {
+describe("diff-viewer.store", () => {
   beforeEach(() => {
     useDiffViewerStore.setState({
       originalText: "",

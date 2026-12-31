@@ -85,9 +85,7 @@ interface CollectRegexMatchesArgs {
 
 const collectRegexMatches = ({ regex, inputText }: CollectRegexMatchesArgs): string[] => {
   const matches: string[] = [];
-  let result: RegExpExecArray | null;
-
-  while ((result = regex.exec(inputText)) !== null) {
+  for (let result = regex.exec(inputText); !isNullish(result); result = regex.exec(inputText)) {
     matches.push(result[0]);
     if (result.index === regex.lastIndex) regex.lastIndex++;
   }

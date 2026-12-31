@@ -34,7 +34,7 @@ const resetStore = () => {
   });
 };
 
-describe("useFileSystemStore", () => {
+describe("file-system.store", () => {
   beforeEach(() => {
     resetStore();
   });

@@ -9,7 +9,7 @@ interface ThemeKeyCase {
   key: ColorTheme;
 }
 
-describe("THEMES", () => {
+describe("themes", () => {
   it("contains exactly the five expected theme keys", () => {
     // arrange
     const expectedKeys = [...EXPECTED_KEYS].sort();

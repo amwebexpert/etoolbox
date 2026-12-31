@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { useDataUriStore } from "./data-uri.store";
 
-describe("useDataUriStore", () => {
+describe("data-uri.store", () => {
   beforeEach(() => {
     useDataUriStore.setState({ inputText: "" });
   });

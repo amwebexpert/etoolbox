@@ -1,5 +1,5 @@
 import { PictureOutlined } from "@ant-design/icons";
-import { isBlank, isNotBlank } from "@lichens-innovation/ts-common";
+import { isBlank, isNotBlank, isNullish } from "@lichens-innovation/ts-common";
 import { getImagePreviewSrc } from "@lichens-innovation/ts-common/mime";
 import { Alert, Input, Space } from "antd";
 import { createStyles } from "antd-style";
@@ -43,7 +43,7 @@ export const DataUri = () => {
   };
 
   const hasContent = inputText.length > 0;
-  const canDownload = imagePreviewSrc !== null && metadata !== null;
+  const canDownload = !isNullish(imagePreviewSrc) && !isNullish(metadata);
 
   return (
     <ScreenContainer>

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { computeDiffSummary } from "./diff-viewer.utils";
 
-describe("computeDiffSummary", () => {
+describe("diff-viewer.utils", () => {
   it("returns zero added and zero removed for identical texts", () => {
     // arrange
     const originalText = "alpha\nbeta\ngamma";

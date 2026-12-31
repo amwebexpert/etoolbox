@@ -41,7 +41,6 @@ const POKER_PLANNING_RATINGS_T_SHIRT_SIZES_ENHANCED: string[] = ["?", "XS", "S",
 type PokerVotesSorter = (a: UserEstimate, b: UserEstimate) => number;
 
 const createSorter = (valuesArray: string[]): PokerVotesSorter => {
-  // eslint-disable-next-line coding-guide/max-params-project -- Array.prototype.sort comparator shape (a, b) is imposed by the native API, not ours to redesign
   return (a: UserEstimate, b: UserEstimate) =>
     valuesArray.indexOf(a.estimate ?? "?") - valuesArray.indexOf(b.estimate ?? "?");
 };

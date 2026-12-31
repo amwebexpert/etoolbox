@@ -12,7 +12,7 @@ vi.mock("@lichens-innovation/react-markdown-composer", () => ({
 
 const { MarkdownComposerScreen } = await import("./composer");
 
-describe("MarkdownComposerScreen", () => {
+describe("composer", () => {
   it("is an exported React component", () => {
     // act
     const componentType = typeof MarkdownComposerScreen;

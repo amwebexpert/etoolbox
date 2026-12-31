@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { CompressorPreview } from "./compressor-preview";
 
-describe("CompressorPreview", () => {
+describe("compressor-preview", () => {
   it("is an exported React component", () => {
     // act
     const componentType = typeof CompressorPreview;

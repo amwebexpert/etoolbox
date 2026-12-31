@@ -21,7 +21,7 @@ interface EmptyQueryCase {
   query: string;
 }
 
-describe("filterTools", () => {
+describe("home.utils", () => {
   it.each`
     scenario                                         | query            | expectedPaths
     ${"matches on tool name"}                        | ${"json"}        | ${["/json"]}
