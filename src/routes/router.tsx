@@ -17,6 +17,7 @@ import { HttpStatusCodes } from "~/screens/common-lists/http-status-codes/http-s
 import { MimeTypes } from "~/screens/common-lists/mime-types/mime-types";
 import { CsvParser } from "~/screens/csv-parser/csv-parser";
 import { DateConverter } from "~/screens/date-converter/date-converter";
+import { Dictaphone } from "~/screens/dictaphone/dictaphone";
 import { DiffViewer } from "~/screens/diff-viewer/diff-viewer";
 import { FileSystemExplorer } from "~/screens/file-system/file-system";
 import { GithubUserProjects } from "~/screens/github-user-projects/github-user-projects";
@@ -307,6 +308,12 @@ const pokerPlanningWithParamsRoute = createRoute({
   component: PokerPlanning,
 });
 
+const dictaphoneRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/dictaphone",
+  component: Dictaphone,
+});
+
 const vr3dViewerRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/vr-3d-viewer",
@@ -396,6 +403,7 @@ const routeTree = rootRoute.addChildren([
   csvParserRoute,
   pokerPlanningRoute,
   pokerPlanningWithParamsRoute,
+  dictaphoneRoute,
   vr3dViewerRoute,
   codingStandardsRoute,
   diffViewerRoute,
