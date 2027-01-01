@@ -4,7 +4,7 @@ import { Space, Tag, Typography } from "antd";
 import { useDictaphoneStore } from "../dictaphone.store";
 
 export const DictaphoneDeviceInfo = () => {
-  const { deviceInfo, transcript } = useDictaphoneStore();
+  const { deviceInfo, isRecording } = useDictaphoneStore();
 
   if (!deviceInfo) return null;
 
@@ -13,7 +13,7 @@ export const DictaphoneDeviceInfo = () => {
       <MobileOutlined />
       <Typography.Text strong>{deviceInfo.deviceName}</Typography.Text>
       <Typography.Text type="secondary">app v{deviceInfo.appVersion}</Typography.Text>
-      {transcript.isRecording ? (
+      {isRecording ? (
         <Tag color="red" icon={<AudioOutlined />}>
           Recording
         </Tag>

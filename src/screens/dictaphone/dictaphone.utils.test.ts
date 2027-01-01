@@ -2,13 +2,18 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildTranscriptFileName,
-  computeChangedRange,
   computeReconnectDelayMs,
+  hasNewerTranscript,
   isProtocolVersionMismatch,
   isUserCancelledError,
-  splitTextAtRange,
 } from "./dictaphone.utils";
 import { LIVE_TRANSCRIPT_PROTOCOL_VERSION } from "./protocol/live-transcript.protocol";
+
+interface NewerCase {
+  remoteRev: number | null;
+  localRev: number | null;
+  expected: boolean;
+}
 
 interface DelayCase {
   attempt: number;
@@ -28,63 +33,16 @@ describe("dictaphone.utils", () => {
     });
   });
 
-  describe("computeChangedRange", () => {
-    it("uses the patch position for a middle insertion", () => {
-      // act
-      const range = computeChangedRange({
-        prevText: "Bonjour monde.",
-        nextText: "Bonjour tout le monde.",
-        message: { t: "patch", rev: 2, base: 1, pos: 8, del: 0, ins: "tout le ", len: 22, hash: 0, caret: 16 },
-      });
-
-      // assert
-      expect(range).toEqual({ start: 8, end: 16 });
-    });
-
-    it("diffs the texts for a snapshot", () => {
-      // act
-      const range = computeChangedRange({
-        prevText: "Bonjour monde.",
-        nextText: "Bonjour tout le monde.",
-        message: { t: "snap", rev: 3, text: "Bonjour tout le monde.", caret: 16 },
-      });
-
-      // assert
-      expect(range).toEqual({ start: 8, end: 16 });
-    });
-
-    it("returns null for a recording state change", () => {
-      // act
-      const range = computeChangedRange({ prevText: "a", nextText: "a", message: { t: "state", isRecording: true } });
-
-      // assert
-      expect(range).toBeNull();
-    });
-  });
-
-  describe("splitTextAtRange", () => {
-    it("splits around the highlighted range", () => {
-      // act
-      const parts = splitTextAtRange({ text: "Bonjour tout le monde.", range: { start: 8, end: 16 } });
-
-      // assert
-      expect(parts).toEqual({ before: "Bonjour ", highlighted: "tout le ", after: "monde." });
-    });
-
-    it("clamps out-of-range values", () => {
-      // act
-      const parts = splitTextAtRange({ text: "abc", range: { start: 2, end: 10 } });
-
-      // assert
-      expect(parts).toEqual({ before: "ab", highlighted: "c", after: "" });
-    });
-
-    it("keeps the whole text when there is no range", () => {
-      // act
-      const parts = splitTextAtRange({ text: "abc", range: null });
-
-      // assert
-      expect(parts).toEqual({ before: "abc", highlighted: "", after: "" });
+  describe("hasNewerTranscript", () => {
+    it.each`
+      remoteRev | localRev | expected
+      ${null}   | ${null}  | ${false}
+      ${1}      | ${null}  | ${true}
+      ${3}      | ${3}     | ${false}
+      ${4}      | ${3}     | ${true}
+      ${1}      | ${9}     | ${true}
+    `("remote $remoteRev vs local $localRev -> $expected", ({ remoteRev, localRev, expected }: NewerCase) => {
+      expect(hasNewerTranscript(remoteRev, localRev)).toBe(expected);
     });
   });
 

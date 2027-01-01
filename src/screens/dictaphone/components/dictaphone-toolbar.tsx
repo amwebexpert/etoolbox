@@ -7,6 +7,7 @@ import { useResponsive } from "~/hooks/use-responsive";
 import { useDictaphoneStore } from "../dictaphone.store";
 import { getConnectionStatusColor, getConnectionStatusLabel, isSessionOpen } from "../dictaphone.utils";
 import { useTranscriptExport } from "../hooks/use-transcript-export";
+import { DictaphoneSyncControls } from "./dictaphone-sync-controls";
 
 export const DictaphoneToolbar = () => {
   const { isMobile } = useResponsive();
@@ -40,6 +41,8 @@ export const DictaphoneToolbar = () => {
           )}
 
           <Tag color={getConnectionStatusColor(status)}>{getConnectionStatusLabel(status)}</Tag>
+
+          {isSessionOpen(status) && <DictaphoneSyncControls />}
         </Space>
       }
       actions={

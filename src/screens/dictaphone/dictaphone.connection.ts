@@ -3,39 +3,32 @@ import { getErrorMessage, isNullish } from "@lichens-innovation/ts-common";
 import { logger } from "~/utils/logger";
 
 import {
+  downloadTranscript,
   type GattSession,
   isWebBluetoothSupported,
   openGattSession,
   requestPhoneDevice,
   writeControlMessage,
 } from "./dictaphone.ble";
-import { MAX_RECONNECT_ATTEMPTS, RESYNC_THROTTLE_MS } from "./dictaphone.constants";
-import type { DictaphoneConnection, DictaphoneConnectionListeners } from "./dictaphone.types";
+import { MAX_RECONNECT_ATTEMPTS } from "./dictaphone.constants";
+import type { DictaphoneConnection, DictaphoneConnectionListeners, FetchedTranscript } from "./dictaphone.types";
 import { computeReconnectDelayMs, isUserCancelledError } from "./dictaphone.utils";
-import { createFrameReassembler, type FrameReassembler, nextMessageSeq } from "./protocol/live-transcript.framing";
-import {
-  type AuthResultMessage,
-  type ControlMessage,
-  decodeTranscriptMessage,
-} from "./protocol/live-transcript.protocol";
+import { type AuthResultEvent, type ControlMessage, decodeEvent } from "./protocol/live-transcript.protocol";
 
 const AUTH_LOCKED_MESSAGE =
   "Too many wrong pairing codes: the phone now ignores this computer and shows a new code. Connect again to retry.";
 
 interface ConnectionContext {
   listeners: DictaphoneConnectionListeners;
-  reassembler: FrameReassembler;
   handleGattDisconnected: () => void;
   device: BluetoothDevice | null;
   session: GattSession | null;
-  writeQueue: Promise<void>;
-  messageSeq: number;
+  gattQueue: Promise<unknown>;
   pendingCode: string | null;
   validCode: string | null;
   isReconnecting: boolean;
   reconnectAttempt: number;
   reconnectTimer: ReturnType<typeof setTimeout> | null;
-  lastResyncAt: number;
 }
 
 interface ContextArgs {
@@ -50,12 +43,16 @@ interface CodeArgs extends ContextArgs {
   code: string;
 }
 
-interface FrameArgs extends ContextArgs {
-  frame: Uint8Array;
+interface EventArgs extends ContextArgs {
+  bytes: Uint8Array;
 }
 
 interface AuthArgs extends ContextArgs {
-  result: AuthResultMessage;
+  result: AuthResultEvent;
+}
+
+interface RunGattArgs<T> extends ContextArgs {
+  operation: () => Promise<T>;
 }
 
 interface ConnectErrorArgs extends ContextArgs {
@@ -66,22 +63,26 @@ interface CreateDictaphoneConnectionArgs {
   listeners: DictaphoneConnectionListeners;
 }
 
+// Web Bluetooth rejects overlapping GATT operations: every write and chunk download goes through one queue. habit-hooks-disable non-essential-comment
+const runGatt = <T>({ ctx, operation }: RunGattArgs<T>): Promise<T> => {
+  const result = ctx.gattQueue.then(operation);
+  ctx.gattQueue = result.catch(() => undefined);
+  return result;
+};
+
 const sendControl = ({ ctx, message }: SendControlArgs): void => {
   const control = ctx.session?.control;
   if (!control) return;
 
-  const messageSeq = ctx.messageSeq;
-  ctx.messageSeq = nextMessageSeq(messageSeq);
-  ctx.writeQueue = ctx.writeQueue
-    .then(() => writeControlMessage({ control, message, messageSeq }))
-    .catch((err: unknown) => logger.warn({ err, type: message.t }, "Dictaphone control write failed"));
+  runGatt({ ctx, operation: () => writeControlMessage({ control, message }) }).catch((err: unknown) =>
+    logger.warn({ err, type: message.t }, "Dictaphone control write failed")
+  );
 };
 
-const requestResync = ({ ctx }: ContextArgs): void => {
-  const now = Date.now();
-  if (now - ctx.lastResyncAt < RESYNC_THROTTLE_MS) return;
-  ctx.lastResyncAt = now;
-  sendControl({ ctx, message: { t: "resync" } });
+const fetchTranscript = ({ ctx }: ContextArgs): Promise<FetchedTranscript | null> => {
+  const session = ctx.session;
+  if (!session) return Promise.resolve(null);
+  return runGatt({ ctx, operation: () => downloadTranscript(session) });
 };
 
 const sendHello = ({ ctx, code }: CodeArgs): void => {
@@ -130,23 +131,17 @@ const handleAuth = ({ ctx, result }: AuthArgs): void => {
   ctx.listeners.onStatusChange("pairing");
 };
 
-const handleFrame = ({ ctx, frame }: FrameArgs): void => {
-  const { message, isCorrupted } = ctx.reassembler.push(frame);
-  const decoded = message ? decodeTranscriptMessage(message) : null;
-
-  if (decoded?.t === "auth") handleAuth({ ctx, result: decoded });
-  else if (decoded) ctx.listeners.onTranscriptMessage(decoded);
-
-  const isUndecodable = !isNullish(message) && isNullish(decoded);
-  if (isCorrupted || isUndecodable) requestResync({ ctx });
+const handleEvent = ({ ctx, bytes }: EventArgs): void => {
+  const event = decodeEvent(bytes);
+  if (event?.t === "auth") handleAuth({ ctx, result: event });
+  else if (event) ctx.listeners.onStateEvent(event);
 };
 
 const establishSession = async ({ ctx }: ContextArgs): Promise<void> => {
   const device = ctx.device;
   if (!device) return;
 
-  ctx.reassembler.reset();
-  const session = await openGattSession({ device, onFrame: (frame) => handleFrame({ ctx, frame }) });
+  const session = await openGattSession({ device, onEvent: (bytes) => handleEvent({ ctx, bytes }) });
   if (ctx.device !== device) {
     session.dispose();
     device.gatt?.disconnect();
@@ -238,18 +233,15 @@ const disconnect = ({ ctx }: ContextArgs): void => {
 const createContext = ({ listeners }: CreateDictaphoneConnectionArgs): ConnectionContext => {
   const ctx: ConnectionContext = {
     listeners,
-    reassembler: createFrameReassembler(),
     handleGattDisconnected: () => handleGattDisconnected({ ctx }),
     device: null,
     session: null,
-    writeQueue: Promise.resolve(),
-    messageSeq: 0,
+    gattQueue: Promise.resolve(),
     pendingCode: null,
     validCode: null,
     isReconnecting: false,
     reconnectAttempt: 0,
     reconnectTimer: null,
-    lastResyncAt: 0,
   };
   return ctx;
 };
@@ -261,6 +253,6 @@ export const createDictaphoneConnection = (args: CreateDictaphoneConnectionArgs)
     connect: () => connect({ ctx }),
     disconnect: () => disconnect({ ctx }),
     submitCode: (code) => sendHello({ ctx, code }),
-    requestResync: () => requestResync({ ctx }),
+    fetchTranscript: () => fetchTranscript({ ctx }),
   };
 };

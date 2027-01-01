@@ -6,7 +6,7 @@ import { useDictaphoneStore } from "../dictaphone.store";
 import { buildTranscriptFileName } from "../dictaphone.utils";
 
 export const useTranscriptExport = () => {
-  const text = useDictaphoneStore((state) => state.transcript.text);
+  const text = useDictaphoneStore((state) => state.transcript);
   const { copyTextToClipboard } = useClipboardCopy();
   const { notifySavedFile } = useSavedFileToast();
 
