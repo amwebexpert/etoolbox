@@ -73,76 +73,12 @@ interface SplitIntoChunksArgs {
   chunkDataLength: number;
 }
 
-export const utf8Encode = (value: string): Uint8Array => {
-  const bytes: number[] = [];
-  for (const char of value) {
-    const codePoint = char.codePointAt(0) ?? 0;
-    if (codePoint < 0x80) {
-      bytes.push(codePoint);
-    } else if (codePoint < 0x800) {
-      bytes.push(0xc0 | (codePoint >> 6), 0x80 | (codePoint & 0x3f));
-    } else if (codePoint < 0x10000) {
-      bytes.push(0xe0 | (codePoint >> 12), 0x80 | ((codePoint >> 6) & 0x3f), 0x80 | (codePoint & 0x3f));
-    } else {
-      bytes.push(
-        0xf0 | (codePoint >> 18),
-        0x80 | ((codePoint >> 12) & 0x3f),
-        0x80 | ((codePoint >> 6) & 0x3f),
-        0x80 | (codePoint & 0x3f)
-      );
-    }
-  }
-  return Uint8Array.from(bytes);
-};
+const utf8Encoder = new TextEncoder();
+const utf8Decoder = new TextDecoder();
 
-const continuation = (bytes: Uint8Array, index: number): number => (bytes[index] ?? 0) & 0x3f;
+export const utf8Encode = (value: string): Uint8Array => utf8Encoder.encode(value);
 
-interface DecodedCodePoint {
-  codePoint: number;
-  byteLength: number;
-}
-
-interface DecodeCodePointArgs {
-  bytes: Uint8Array;
-  index: number;
-}
-
-const decodeCodePointAt = ({ bytes, index: i }: DecodeCodePointArgs): DecodedCodePoint => {
-  const byte = bytes[i] ?? 0;
-  if (byte < 0x80) return { codePoint: byte, byteLength: 1 };
-  if (byte < 0xe0) return { codePoint: ((byte & 0x1f) << 6) | continuation(bytes, i + 1), byteLength: 2 };
-  if (byte < 0xf0) {
-    return {
-      codePoint: ((byte & 0x0f) << 12) | (continuation(bytes, i + 1) << 6) | continuation(bytes, i + 2),
-      byteLength: 3,
-    };
-  }
-  return {
-    codePoint:
-      ((byte & 0x07) << 18) |
-      (continuation(bytes, i + 1) << 12) |
-      (continuation(bytes, i + 2) << 6) |
-      continuation(bytes, i + 3),
-    byteLength: 4,
-  };
-};
-
-export const utf8Decode = (bytes: Uint8Array): string => {
-  const codePoints: number[] = [];
-  let i = 0;
-  while (i < bytes.length) {
-    const { codePoint, byteLength } = decodeCodePointAt({ bytes, index: i });
-    codePoints.push(codePoint);
-    i += byteLength;
-  }
-
-  let result = "";
-  const CHUNK = 4096;
-  for (let start = 0; start < codePoints.length; start += CHUNK) {
-    result += String.fromCodePoint(...codePoints.slice(start, start + CHUNK));
-  }
-  return result;
-};
+export const utf8Decode = (bytes: Uint8Array): string => utf8Decoder.decode(bytes);
 
 export const decodeInfo = (bytes: Uint8Array): LiveTranscriptInfo | null => {
   try {
