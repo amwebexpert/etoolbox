@@ -47,7 +47,7 @@ export const PairingCodeModal = () => {
             type="error"
             showIcon
             title="Wrong code"
-            description={`${attemptsLeft} of ${MAX_PAIRING_ATTEMPTS} attempts left before the phone closes the connection.`}
+            description={`${attemptsLeft} of ${MAX_PAIRING_ATTEMPTS} attempts left before the phone ignores this computer.`}
           />
         )}
       </Flex>

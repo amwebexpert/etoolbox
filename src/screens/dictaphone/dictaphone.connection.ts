@@ -19,6 +19,9 @@ import {
   decodeTranscriptMessage,
 } from "./protocol/live-transcript.protocol";
 
+const AUTH_LOCKED_MESSAGE =
+  "Too many wrong pairing codes: the phone now ignores this computer and shows a new code. Connect again to retry.";
+
 interface ConnectionContext {
   listeners: DictaphoneConnectionListeners;
   reassembler: FrameReassembler;
@@ -29,7 +32,6 @@ interface ConnectionContext {
   messageSeq: number;
   pendingCode: string | null;
   validCode: string | null;
-  isAuthLocked: boolean;
   isReconnecting: boolean;
   reconnectAttempt: number;
   reconnectTimer: ReturnType<typeof setTimeout> | null;
@@ -89,31 +91,6 @@ const sendHello = ({ ctx, code }: CodeArgs): void => {
   sendControl({ ctx, message: { t: "hello", code } });
 };
 
-const handleAuth = ({ ctx, result }: AuthArgs): void => {
-  ctx.listeners.onAuthResult(result);
-  if (result.ok) {
-    ctx.validCode = ctx.pendingCode;
-    ctx.reconnectAttempt = 0;
-    ctx.listeners.onStatusChange("streaming");
-    return;
-  }
-
-  ctx.validCode = null;
-  ctx.isAuthLocked = result.attemptsLeft <= 0;
-  ctx.listeners.onStatusChange("pairing");
-};
-
-const handleFrame = ({ ctx, frame }: FrameArgs): void => {
-  const { message, isCorrupted } = ctx.reassembler.push(frame);
-  const decoded = message ? decodeTranscriptMessage(message) : null;
-
-  if (decoded?.t === "auth") handleAuth({ ctx, result: decoded });
-  else if (decoded) ctx.listeners.onTranscriptMessage(decoded);
-
-  const isUndecodable = !isNullish(message) && isNullish(decoded);
-  if (isCorrupted || isUndecodable) requestResync({ ctx });
-};
-
 const disposeSession = ({ ctx }: ContextArgs): void => {
   ctx.session?.dispose();
   ctx.session = null;
@@ -133,6 +110,35 @@ const teardown = ({ ctx }: ContextArgs): void => {
   device?.removeEventListener("gattserverdisconnected", ctx.handleGattDisconnected);
   if (device?.gatt?.connected) device.gatt.disconnect();
   ctx.listeners.onStatusChange("disconnected");
+};
+
+const handleAuth = ({ ctx, result }: AuthArgs): void => {
+  ctx.listeners.onAuthResult(result);
+  if (result.ok) {
+    ctx.validCode = ctx.pendingCode;
+    ctx.reconnectAttempt = 0;
+    ctx.listeners.onStatusChange("streaming");
+    return;
+  }
+
+  ctx.validCode = null;
+  if (result.attemptsLeft <= 0) {
+    ctx.listeners.onError(AUTH_LOCKED_MESSAGE);
+    teardown({ ctx });
+    return;
+  }
+  ctx.listeners.onStatusChange("pairing");
+};
+
+const handleFrame = ({ ctx, frame }: FrameArgs): void => {
+  const { message, isCorrupted } = ctx.reassembler.push(frame);
+  const decoded = message ? decodeTranscriptMessage(message) : null;
+
+  if (decoded?.t === "auth") handleAuth({ ctx, result: decoded });
+  else if (decoded) ctx.listeners.onTranscriptMessage(decoded);
+
+  const isUndecodable = !isNullish(message) && isNullish(decoded);
+  if (isCorrupted || isUndecodable) requestResync({ ctx });
 };
 
 const establishSession = async ({ ctx }: ContextArgs): Promise<void> => {
@@ -188,12 +194,6 @@ const handleGattDisconnected = ({ ctx }: ContextArgs): void => {
   disposeSession({ ctx });
   if (ctx.isReconnecting || !isNullish(ctx.reconnectTimer)) return;
 
-  if (ctx.isAuthLocked) {
-    ctx.listeners.onError("Too many wrong pairing codes: the phone closed the connection.");
-    teardown({ ctx });
-    return;
-  }
-
   scheduleReconnect({ ctx });
 };
 
@@ -201,7 +201,6 @@ const resetForNewDevice = ({ ctx }: ContextArgs): void => {
   if (ctx.device) teardown({ ctx });
   ctx.validCode = null;
   ctx.pendingCode = null;
-  ctx.isAuthLocked = false;
   ctx.reconnectAttempt = 0;
 };
 
@@ -247,7 +246,6 @@ const createContext = ({ listeners }: CreateDictaphoneConnectionArgs): Connectio
     messageSeq: 0,
     pendingCode: null,
     validCode: null,
-    isAuthLocked: false,
     isReconnecting: false,
     reconnectAttempt: 0,
     reconnectTimer: null,
